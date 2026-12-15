@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7990
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.reservationoperationsisic7990.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7990")
+  (:iri-base "https://itonami.cloud/ns/reservation-operations-isic-7990#")
+
+  (class :reservation-operations-isic-7990/ReservationProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:reservation-operations-isic-7990/DomainGovernedArtifact])
+    (:primary-key :reservation-operations-isic-7990/proposalId)
+    (:required [:reservation-operations-isic-7990/proposalId :reservation-operations-isic-7990/estimatedAmount :reservation-operations-isic-7990/perUnitRate :reservation-operations-isic-7990/billableUnitCount :reservation-operations-isic-7990/submittedAt :reservation-operations-isic-7990/proposalStatus :reservation-operations-isic-7990/advisorId])
+    (:invariant "An advisor earns trust through structured oversight; no proposal may bypass the governor's recomputed settlement gate.")
+    (:meaning "Governor oversight invariant"))
+
+  (class :reservation-operations-isic-7990/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:reservation-operations-isic-7990/DomainGovernedArtifact])
+    (:primary-key :reservation-operations-isic-7990/decisionId)
+    (:required [:reservation-operations-isic-7990/decisionId :reservation-operations-isic-7990/decisionOutcome :reservation-operations-isic-7990/recomputedSettlement :reservation-operations-isic-7990/highValueThreshold :reservation-operations-isic-7990/decidedAt :reservation-operations-isic-7990/requiresHumanReview :reservation-operations-isic-7990/proposalId])
+    (:invariant "The settlement amount is always recomputed from per-unit rate × billable unit count; the advisor-stated estimate is never used as the gate i")
+    (:meaning "Settlement integrity invariant"))
+
+  (class :reservation-operations-isic-7990/AdvisorRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:reservation-operations-isic-7990/DomainGovernedArtifact])
+    (:primary-key :reservation-operations-isic-7990/advisorId)
+    (:required [:reservation-operations-isic-7990/advisorId :reservation-operations-isic-7990/advisorName :reservation-operations-isic-7990/trustScore :reservation-operations-isic-7990/activeProposals :reservation-operations-isic-7990/registeredAt])
+    (:invariant "A settlement proposal carrying no estimated amount at all must escalate to a human rather than silently passing through.")
+    (:meaning "Null-safety invariant"))
+
+  (class :reservation-operations-isic-7990/SettlementLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:reservation-operations-isic-7990/DomainGovernedArtifact])
+    (:primary-key :reservation-operations-isic-7990/ledgerEntryId)
+    (:required [:reservation-operations-isic-7990/ledgerEntryId :reservation-operations-isic-7990/finalSettlementAmount :reservation-operations-isic-7990/perUnitRateApplied :reservation-operations-isic-7990/billableUnitsApplied :reservation-operations-isic-7990/settledAt :reservation-operations-isic-7990/isEscalated :reservation-operations-isic-7990/decisionId])
+    (:invariant "Reservation phases follow the strict order propose → advise → govern → decide → commit|hold|escalate with no backward transitions.")
+    (:meaning "Lifecycle ordering invariant"))
+
+  (class :reservation-operations-isic-7990/ReservationPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:reservation-operations-isic-7990/DomainGovernedArtifact])
+    (:primary-key :reservation-operations-isic-7990/phaseId)
+    (:required [:reservation-operations-isic-7990/phaseId :reservation-operations-isic-7990/phaseName :reservation-operations-isic-7990/enteredAt :reservation-operations-isic-7990/isTerminal :reservation-operations-isic-7990/proposalId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the reservation lifecycle tracking progression from proposal through governance to settlement."))
+
+  (relation :reservation-operations-isic-7990/advisorSubmittedProposals
+    (:from :reservation-operations-isic-7990/AdvisorRecord)
+    (:to :reservation-operations-isic-7990/ReservationProposal)
+    (:foreign-key :reservation-operations-isic-7990/advisorId))
+
+  (relation :reservation-operations-isic-7990/proposalGovernedDecisions
+    (:from :reservation-operations-isic-7990/ReservationProposal)
+    (:to :reservation-operations-isic-7990/GovernorDecision)
+    (:foreign-key :reservation-operations-isic-7990/proposalId))
+
+  (relation :reservation-operations-isic-7990/decisionSettledLedgerEntries
+    (:from :reservation-operations-isic-7990/GovernorDecision)
+    (:to :reservation-operations-isic-7990/SettlementLedgerEntry)
+    (:foreign-key :reservation-operations-isic-7990/decisionId))
+
+  (relation :reservation-operations-isic-7990/proposalCurrentPhase
+    (:from :reservation-operations-isic-7990/ReservationProposal)
+    (:to :reservation-operations-isic-7990/ReservationPhase)
+    (:foreign-key :reservation-operations-isic-7990/proposalId))
+
+  (action :reservation-operations-isic-7990/submit-reservation-proposal
+    (:target :reservation-operations-isic-7990/ReservationProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new reservation proposal with estimated amount, per-unit rate, and billable unit count for governance review."))
+
+  (action :reservation-operations-isic-7990/governor-recompute-settlement
+    (:target :reservation-operations-isic-7990/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derives the settlement amount from per-unit rate and billable unit count rather than reading the advisor-stated estimate directly."))
+
+  (action :reservation-operations-isic-7990/escalate-high-value-decision
+    (:target :reservation-operations-isic-7990/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Routes a decision to human review when the recomputed settlement exceeds the high-value threshold or when no amount is present."))
+
+  (action :reservation-operations-isic-7990/commit-settlement-to-ledger
+    (:target :reservation-operations-isic-7990/SettlementLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an immutable audit-ledger entry with the final recomputed settlement amount and per-unit details."))
+
+  (action :reservation-operations-isic-7990/advance-reservation-phase
+    (:target :reservation-operations-isic-7990/ReservationPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a reservation proposal to the next lifecycle phase (propose → advise → govern → decide → commit|hold|escalate)."))
+
+)
