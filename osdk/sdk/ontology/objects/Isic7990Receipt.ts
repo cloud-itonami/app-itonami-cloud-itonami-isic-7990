@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisorRecord } from './AdvisorRecord.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { ReservationPhase } from './ReservationPhase.js';
+import type { Isic7990SchemeEntry } from './Isic7990SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReservationProposal {
+export namespace Isic7990Receipt {
   export type PropertyKeys =
-    | 'advisorId'
-    | 'billableUnitCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedAmount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'perUnitRate'
-    | 'proposalId'
-    | 'proposalStatus'
-    | 'submittedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly currentPhase: ReservationPhase.ObjectSet;
-    readonly decisions: GovernorDecision.ObjectSet;
-    readonly submittingAdvisor: $SingleLinkAccessor<AdvisorRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7990SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BillableUnitCount'
-     */
-    readonly billableUnitCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +58,6 @@ export namespace ReservationProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedAmount'
-     */
-    readonly estimatedAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,27 +70,39 @@ export namespace ReservationProposal {
     /**
      *   property status: active
      *
-     *   display name: 'PerUnitRate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly perUnitRate: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ReceiptId'
      */
-    readonly proposalId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RootCid'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace ReservationProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReservationProposal, ReservationProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7990Receipt, Isic7990Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReservationProposal.Props = keyof ReservationProposal.Props,
-  > = $Osdk.Instance<ReservationProposal, OPTIONS, K>;
+    K extends keyof Isic7990Receipt.Props = keyof Isic7990Receipt.Props,
+  > = $Osdk.Instance<Isic7990Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReservationProposal.Props = keyof ReservationProposal.Props,
+    K extends keyof Isic7990Receipt.Props = keyof Isic7990Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReservationProposal extends $ObjectTypeDefinition {
+export interface Isic7990Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReservationProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isic7990Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReservationProposal.ObjectSet;
-    props: ReservationProposal.Props;
-    linksType: ReservationProposal.Links;
-    strictProps: ReservationProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'ReservationProposal';
-    description: 'A proposal submitted by an advisor for a ticketing or reservation-agency coordination task, carrying estimated amounts and per-unit rate details.';
-    displayName: 'Reservation Proposal';
+    objectSet: Isic7990Receipt.ObjectSet;
+    props: Isic7990Receipt.Props;
+    linksType: Isic7990Receipt.Links;
+    strictProps: Isic7990Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7990Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7990.';
+    displayName: 'ISIC-7990 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,24 @@ export interface ReservationProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      currentPhase: $ObjectMetadata.Link<ReservationPhase, true>;
-      decisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      submittingAdvisor: $ObjectMetadata.Link<AdvisorRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7990SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BillableUnitCount'
-       */
-      billableUnitCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +193,6 @@ export interface ReservationProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedAmount'
-       */
-      estimatedAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,27 +205,39 @@ export interface ReservationProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PerUnitRate'
+       *   display name: 'OntologyVerificationState'
        */
-      perUnitRate: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ReceiptId'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RootCid'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface ReservationProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ReservationProposal';
+    rid: 'ri.Isic7990Receipt';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReservationProposal = {
+export const Isic7990Receipt = {
   type: 'object',
-  apiName: 'ReservationProposal',
+  apiName: 'Isic7990Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReservationProposal',
+    rid: 'ri.Isic7990Receipt',
   },
-} satisfies ReservationProposal & { internalDoNotUseMetadata: { rid: string } } as ReservationProposal;
+} satisfies Isic7990Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7990Receipt;

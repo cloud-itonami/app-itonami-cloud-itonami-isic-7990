@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-7990" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-799-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.reservationoperationsisic7990" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic7990" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic7990" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Reservation Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ticketing and reservation-agency back-office operations under ISIC Rev.4 class 7990, modelling proposals, advisory, governance decisions, and settlement recomputation." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/reservation-operations-isic-7990-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-7990 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-7990: cloud-itonami-isic-7990" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic7990ToRepositoryAnchor",
+    "fromObject": "Isic7990SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic7990ToCanonicalParent",
+    "fromObject": "Isic7990SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-7990-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ReservationProposal": "proposalId",
-  "GovernorDecision": "decisionId",
-  "AdvisorRecord": "advisorId",
-  "SettlementLedgerEntry": "ledgerEntryId",
-  "ReservationPhase": "phaseId"
+  "Isic7990SchemeEntry": "schemeEntryId",
+  "Isic7990ConceptNode": "conceptNodeId",
+  "Isic7990CrosswalkEdge": "crosswalkEdgeId",
+  "Isic7990Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-reservation-proposal": {
-    "objectType": "ReservationProposal",
-    "primaryKey": "proposalId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic7990SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "governor-recompute-settlement": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
+  "register-concept-node": {
+    "objectType": "Isic7990ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-high-value-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
-  },
-  "commit-settlement-to-ledger": {
-    "objectType": "SettlementLedgerEntry",
-    "primaryKey": "ledgerEntryId"
-  },
-  "advance-reservation-phase": {
-    "objectType": "ReservationPhase",
-    "primaryKey": "phaseId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic7990CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
